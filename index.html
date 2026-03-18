@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Tarefas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+   <!-- ========== CABEÇALHO ========== -->
+  <header>
+    <div class="logo">Lista de Tarefas</div>
+    <div class="header-stats">
+      <div class="stat-chip">Total <span id="stat-total">0</span></div>
+      <div class="stat-chip">Pendentes <span id="stat-pendente">0</span></div>
+      <div class="stat-chip">Concluídas <span id="stat-concluida">0</span></div>
+    </div>
+  </header>
+
+  <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+  <main>
+
+    <!-- FORMULÁRIO DE CADASTRO -->
+    <section class="form-section" aria-label="Cadastro de tarefas">
+      <h2 class="section-title">Nova Tarefa</h2>
+
+      <div class="form-grid">
+
+        <!-- Título -->
+        <div class="field full">
+          <label for="titulo">Título da Tarefa *</label>
+          <input type="text" id="titulo" placeholder="Ex: Estudar para a prova..." maxlength="80" />
+          <span class="error-msg" id="err-titulo">O título é obrigatório.</span>
+        </div>
+
+        <!-- Descrição -->
+        <div class="field full">
+          <label for="descricao">Descrição *</label>
+          <textarea id="descricao" placeholder="Descreva os detalhes da tarefa..."></textarea>
+          <span class="error-msg" id="err-descricao">A descrição é obrigatória.</span>
+        </div>
+
+        <!-- Data -->
+        <div class="field">
+          <label for="data">Data de Criação *</label>
+          <input type="date" id="data" />
+          <span class="error-msg" id="err-data">A data é obrigatória.</span>
+        </div>
+
+        <!-- Data de prazo —  -->
+        <div class="field">
+          <label for="prazo">Data de Prazo (opcional)</label>
+          <input type="date" id="prazo" />
+        </div>
+
+        <!-- Prioridade -->
+        <div class="field">
+          <label for="prioridade">Prioridade *</label>
+          <select id="prioridade">
+            <option value="">Selecione...</option>
+            <option value="Baixa">🟢 Baixa</option>
+            <option value="Média">🟡 Média</option>
+            <option value="Alta">🔴 Alta</option>
+          </select>
+          <span class="error-msg" id="err-prioridade">Selecione a prioridade.</span>
+        </div>
+
+        <!-- Botão -->
+        <div class="field full">
+          <button class="btn-primary" id="btn-adicionar">＋ Adicionar Tarefa</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BUSCA E FILTROS + LISTA -->
+    <section class="form-section" aria-label="Lista de tarefas">
+      <h2 class="section-title">Minhas Tarefas</h2>
+
+      <div class="controls">
+        <!-- Campo de busca -->
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="busca" placeholder="Buscar tarefa pelo título..." />
+        </div>
+
+        <!-- Filtros -->
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="todas">Todas</button>
+          <button class="filter-btn" data-filter="Pendente">Pendentes</button>
+          <button class="filter-btn" data-filter="Concluída">Concluídas</button>
+        </div>
+      </div>
+
+      <!-- Lista renderizada pelo JavaScript -->
+      <div class="task-list" id="task-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODAL DE EDIÇÃO ========== -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Editar Tarefa</span>
+        <button class="close-btn" id="btn-fechar-modal">✕</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label for="edit-titulo">Título *</label>
+          <input type="text" id="edit-titulo" maxlength="80" />
+          <span class="error-msg" id="err-edit-titulo">O título é obrigatório.</span>
+        </div>
+        <div class="field full">
+          <label for="edit-descricao">Descrição *</label>
+          <textarea id="edit-descricao"></textarea>
+          <span class="error-msg" id="err-edit-descricao">A descrição é obrigatória.</span>
+        </div>
+        <div class="field">
+          <label for="edit-data">Data *</label>
+          <input type="date" id="edit-data" />
+          <span class="error-msg" id="err-edit-data">A data é obrigatória.</span>
+        </div>
+        <div class="field">
+          <label for="edit-prioridade">Prioridade *</label>
+          <select id="edit-prioridade">
+            <option value="Baixa">🟢 Baixa</option>
+            <option value="Média">🟡 Média</option>
+            <option value="Alta">🔴 Alta</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-status">Status</label>
+          <select id="edit-status">
+            <option value="Pendente">Pendente</option>
+            <option value="Concluída">Concluída</option>
+          </select>
+        </div>
+        <div class="field full">
+          <button class="btn-primary" id="btn-salvar-edicao">💾 Salvar Alterações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer>
+    <p>Fundamentos de Programação WEB &mdash; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
